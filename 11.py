@@ -1,0 +1,66 @@
+
+tasksList = list()
+
+def addTask():
+    id = int(input("Enter id: "))
+    title = input("Enter title: ")
+    description = input("Enter description: ")
+    status = "pending"
+    tasksList.append([id, title, description, status])
+    print("Task added successfully")
+def taskComleted():
+    id = int(input("Comleted task id:"))
+    for task in tasksList:
+        if task[0] == id:
+            task[3] = "completed"
+            print("Task completed successfully")
+def deleteTask():
+    id = int(input("Delete task id:"))
+    for task in tasksList:
+        if task[0] == id:
+            tasksList.remove(task)
+            print("Task deleted successfully")
+def TaskList():
+    print(tasksList)
+def addTaskToTxt():
+    id= int(input("Enter task id: "))
+    for task in tasksList:
+        if task[0] == id:
+            with open('tasks.txt', 'a') as f:
+                f.write(str(tasksList[tasksList.index(task)]) + '\n')
+                print("Task added to txt successfully")
+def readTxt():
+    with open('tasks.txt', 'r') as f:
+        for line in f:
+            print(line)
+def clearTxt():
+    with open('tasks.txt', 'w') as f:
+        f.write("")
+        print("Txt cleared successfully")
+print("Menu:"
+      "\n1.Add Task"
+      "\n2.Task Comleted"
+      "\n3.Delete Task"
+      "\n4.Task List"
+      "\n5.Add Task To Txt"
+      "\n6.Read Txt"
+      "\n7.Clear Txt"
+      "\n8.Exit")
+while True:
+    choice = int(input("Enter your choice: "))
+    if choice == 1:
+        addTask()
+    elif choice == 2:
+        taskComleted()
+    elif choice == 3:
+        deleteTask()
+    elif choice == 4:
+        TaskList()
+    elif choice == 5:
+        addTaskToTxt()
+    elif choice == 6:
+        readTxt()
+    elif choice == 7:
+        clearTxt()
+    elif choice == 8:
+        break
