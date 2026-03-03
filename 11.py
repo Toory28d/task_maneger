@@ -1,3 +1,4 @@
+tasks = []
 
 def find_task(task_id):
     for t in tasks:
@@ -77,31 +78,40 @@ def read_txt():
 def clear_txt():
     with open('tasks.txt', 'w', encoding='utf-8') as f:
         f.write("")
-        print("Txt cleared successfully")
+    print("Txt cleared successfully")
+
+# Menu
 print("Menu:"
-      "\n1.Add Task"
-      "\n2.Task Comleted"
-      "\n3.Delete Task"
-      "\n4.Task List"
-      "\n5.Add Task To Txt"
-      "\n6.Read Txt"
-      "\n7.Clear Txt"
-      "\n8.Exit")
+      "\n1. Add Task"
+      "\n2. Mark Task Completed"
+      "\n3. Delete Task"
+      "\n4. Task List"
+      "\n5. Add Task To Txt"
+      "\n6. Read Txt"
+      "\n7. Clear Txt"
+      "\n8. Exit")
+
 while True:
-    choice = int(input("Enter your choice: "))
-    if choice == 1:
-        addTask()
-    elif choice == 2:
-        taskComleted()
-    elif choice == 3:
-        deleteTask()
-    elif choice == 4:
-        TaskList()
-    elif choice == 5:
-        addTaskToTxt()
-    elif choice == 6:
-        readTxt()
-    elif choice == 7:
-        clearTxt()
-    elif choice == 8:
-        break
+    try:
+        choice = int(input("\nEnter your choice: "))
+        if choice == 1:
+            add_task()
+        elif choice == 2:
+            mark_task_completed()
+        elif choice == 3:
+            delete_task()
+        elif choice == 4:
+            show_task_list()
+        elif choice == 5:
+            add_task_to_txt()
+        elif choice == 6:
+            read_txt()
+        elif choice == 7:
+            clear_txt()
+        elif choice == 8:
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice! Enter 1-8.")
+    except ValueError:
+        print("Please enter a number!")
