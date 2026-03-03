@@ -5,18 +5,25 @@ def find_task(task_id):
             return t
     return None
 
-def addTask():
-    id = int(input("Enter id: "))
-    title = input("Enter title: ")
-    description = input("Enter description: ")
-    status = "pending"
-    tasksList.append([id, title, description, status])
-    print("Task added successfully")
-def taskComleted():
-    id = int(input("Comleted task id:"))
-    for task in tasksList:
-        if task[0] == id:
-            task[3] = "completed"
+def add_task():
+    try:
+        tid = int(input("Enter id: "))
+        if find_task(tid):
+            print("Error: ID already exists!")
+            return
+        title = input("Enter title: ").strip()
+        desc = input("Enter description: ").strip()
+        tasks.append({'id': tid, 'title': title, 'description': desc, 'status': 'pending'})
+        print("Task added successfully")
+    except ValueError:
+        print("Invalid ID! Must be a number.")
+
+def mark_task_completed():
+    try:
+        tid = int(input("Completed task id: "))
+        task = find_task(tid)
+        if task:
+            task['status'] = 'completed'
             print("Task completed successfully")
 def deleteTask():
     id = int(input("Delete task id:"))
