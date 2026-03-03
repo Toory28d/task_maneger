@@ -25,11 +25,17 @@ def mark_task_completed():
         if task:
             task['status'] = 'completed'
             print("Task completed successfully")
-def deleteTask():
-    id = int(input("Delete task id:"))
-    for task in tasksList:
-        if task[0] == id:
-            tasksList.remove(task)
+        else:
+            print("Task not found!")
+    except ValueError:
+        print("Invalid ID! Must be a number.")
+
+def delete_task():
+    try:
+        tid = int(input("Delete task id: "))
+        task = find_task(tid)
+        if task:
+            tasks.remove(task)
             print("Task deleted successfully")
 def TaskList():
     print(tasksList)
