@@ -1,5 +1,9 @@
 
-tasksList = list()
+def find_task(task_id):
+    for t in tasks:
+        if t['id'] == task_id:
+            return t
+    return None
 
 def addTask():
     id = int(input("Enter id: "))
