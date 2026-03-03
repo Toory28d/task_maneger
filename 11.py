@@ -37,21 +37,45 @@ def delete_task():
         if task:
             tasks.remove(task)
             print("Task deleted successfully")
-def TaskList():
-    print(tasksList)
-def addTaskToTxt():
-    id= int(input("Enter task id: "))
-    for task in tasksList:
-        if task[0] == id:
-            with open('tasks.txt', 'a') as f:
-                f.write(str(tasksList[tasksList.index(task)]) + '\n')
-                print("Task added to txt successfully")
-def readTxt():
-    with open('tasks.txt', 'r') as f:
-        for line in f:
-            print(line)
-def clearTxt():
-    with open('tasks.txt', 'w') as f:
+        else:
+            print("Task not found!")
+    except ValueError:
+        print("Invalid ID! Must be a number.")
+
+def show_task_list():
+    if not tasks:
+        print("No tasks yet.")
+        return
+    print("\n=== Current Tasks ===")
+    for t in tasks:
+        print(f"ID: {t['id']} | Title: {t['title']} | Status: {t['status'].upper()} | Desc: {t['description']}")
+
+
+
+def add_task_to_txt():
+    try:
+        tid = int(input("Enter task id: "))
+        task = find_task(tid)
+        if task:
+            with open('tasks.txt', 'a', encoding='utf-8') as f:
+                f.write(f"ID:{task['id']}|Title:{task['title']}|Desc:{task['description']}|Status:{task['status']}\n")
+            print("Task added to txt successfully")
+        else:
+            print("Task not found!")
+    except ValueError:
+        print("Invalid ID!")
+
+def read_txt():
+    try:
+        with open('tasks.txt', 'r', encoding='utf-8') as f:
+            content = f.read().strip()
+            print("\n=== tasks.txt content ===")
+            print(content if content else "File is empty")
+    except FileNotFoundError:
+        print("tasks.txt does not exist yet.")
+
+def clear_txt():
+    with open('tasks.txt', 'w', encoding='utf-8') as f:
         f.write("")
         print("Txt cleared successfully")
 print("Menu:"
