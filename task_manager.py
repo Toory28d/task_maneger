@@ -10,14 +10,14 @@ def find_task(task_id):
 
 def add_task():
     try:
-        tid = int(input("Enter id: "))
-        if find_task(tid):
+        task_id = int(input("Enter id: "))
+        if find_task(task_id):
             print("Error: ID already exists!")
             return
         title = input("Enter title: ").strip()
-        desc = input("Enter description: ").strip()
+        description = input("Enter description: ").strip()
         tasks.append(
-            {"id": tid, "title": title, "description": desc, "status": "pending"}
+            {"id": task_id, "title": title, "description": description, "status": "pending"}
         )
         print("Task added successfully")
     except ValueError:
@@ -26,8 +26,8 @@ def add_task():
 
 def mark_task_completed():
     try:
-        tid = int(input("Completed task id: "))
-        task = find_task(tid)
+        task_id = int(input("Completed task id: "))
+        task = find_task(task_id)
         if task:
             task["status"] = "completed"
             print("Task completed successfully")
@@ -39,8 +39,8 @@ def mark_task_completed():
 
 def delete_task():
     try:
-        tid = int(input("Delete task id: "))
-        task = find_task(tid)
+        task_id = int(input("Delete task id: "))
+        task = find_task(task_id)
         if task:
             tasks.remove(task)
             print("Task deleted successfully")
@@ -63,8 +63,8 @@ def show_task_list():
 
 def add_task_to_txt():
     try:
-        tid = int(input("Enter task id: "))
-        task = find_task(tid)
+        task_id = int(input("Enter task id: "))
+        task = find_task(task_id)
         if task:
             with open("tasks.txt", "a", encoding="utf-8") as f:
                 f.write(
