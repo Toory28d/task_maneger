@@ -1,4 +1,4 @@
-tasks = []
+tasks: list[str] = [] 
 
 
 def find_task(task_id):
